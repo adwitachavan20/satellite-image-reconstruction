@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Satellite Image Reconstruction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #0b1c2d;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        canvas {
+            border: 2px solid #4da3ff;
+            margin: 10px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #4da3ff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #2e7adf;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Satellite Image Reconstruction using GAN</h1>
+    <p>Enhancing low-resolution satellite imagery</p>
+
+    <div class="container">
+        <div>
+            <h3>Original Satellite Image</h3>
+            <canvas id="inputCanvas" width="400" height="300"></canvas>
+        </div>
+
+        <div>
+            <h3>Enhanced / Reconstructed Image</h3>
+            <canvas id="outputCanvas" width="400" height="300"></canvas>
+        </div>
+    </div>
+
+    <button onclick="enhanceImage()">Enhance Image</button>
+
+    <script>
+        const inputCanvas = document.getElementById("inputCanvas");
+        const outputCanvas = document.getElementById("outputCanvas");
+
+        const ctxIn = inputCanvas.getContext("2d");
+        const ctxOut = outputCanvas.getContext("2d");
+
+        // Load original image
+        const originalImage = new Image();
+        originalImage.src = "Image Gen Satellite Imagery Reconstruction1.png";
+
+        // Load enhanced image (pre-generated / simulated GAN output)
+        const enhancedImage = new Image();
+        enhancedImage.src = "Image Gen Satellite Imagery Reconstruction2.png";
+
+        originalImage.onload = () => {
+            ctxIn.drawImage(originalImage, 0, 0, inputCanvas.width, inputCanvas.height);
+        };
+
+        function enhanceImage() {
+            ctxOut.clearRect(0, 0, outputCanvas.width, outputCanvas.height);
+            ctxOut.drawImage(enhancedImage, 0, 0, outputCanvas.width, outputCanvas.height);
+        }
+    </script>
+
+</body>
+</html>
